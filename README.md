@@ -119,6 +119,48 @@ Excel 파일에 여러 시트가 있으면 모두 자동으로 분석됩니다!
 - 한글 폰트 지원
 - 고해상도 이미지 (150 DPI)
 
+## 🌐 배포 (GitHub Actions 자동 배포)
+
+이 프로젝트는 GitHub에 push하면 자동으로 배포됩니다!
+
+### 방법 1: Streamlit Community Cloud (추천)
+
+**가장 쉬운 방법 - 클릭 한 번으로 배포!**
+
+1. https://streamlit.io/cloud 접속
+2. GitHub 계정으로 로그인
+3. **New app** 클릭
+4. 리포지토리 선택: `jk0601/claude_test`
+5. **Deploy!** 클릭
+
+✅ GitHub에 push하면 **자동으로 재배포**됩니다!
+✅ **무료**로 사용 가능 (public 앱)
+
+### 방법 2: Railway (GitHub Actions 연동)
+
+1. https://railway.app 접속
+2. GitHub 계정으로 로그인
+3. **New Project** → **Deploy from GitHub repo**
+4. `jk0601/claude_test` 선택
+5. 자동 배포 시작!
+
+`railway.json` 파일이 있어서 자동 설정됩니다.
+
+### 방법 3: Render (무료 티어)
+
+1. https://render.com 접속
+2. GitHub 계정으로 로그인
+3. **New** → **Web Service**
+4. 리포지토리 연결
+5. `render.yaml`이 자동으로 감지됩니다
+
+### 방법 4: Docker로 어디서나 배포
+
+```bash
+docker build -t sales-analysis-app .
+docker run -p 8501:8501 sales-analysis-app
+```
+
 ## 🛠️ 파일 구조
 
 ```
@@ -127,7 +169,11 @@ excel/
 ├── requirements.txt        # 필요한 Python 패키지 목록
 ├── README.md              # 사용 설명서
 ├── sales.xlsx             # 샘플 데이터 (선택사항)
-└── generate_report.py     # 이전 버전 스크립트 (참고용)
+├── Dockerfile             # Docker 배포용
+├── railway.json           # Railway 배포 설정
+├── render.yaml            # Render 배포 설정
+└── .github/workflows/
+    └── deploy.yml         # GitHub Actions 워크플로우
 ```
 
 ## 💡 팁
